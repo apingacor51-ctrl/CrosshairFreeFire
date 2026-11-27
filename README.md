@@ -5,6 +5,7 @@ Aplikasi hanya menggambar sebuah View di atas layar lewat `WindowManager` (`TYPE
 Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori game, tidak ada injeksi.
 
 ## Fitur
+- **Macro (auto clicker satu titik)**: ON/OFF, kecepatan level 1-10 atau interval kustom (ms), durasi klik, jeda antar klik, jumlah pengulangan, titik klik bisa diseret, panel mengambang (Pause/Resume, Stop, Berhenti Darurat), cek kompatibilitas perangkat. Memakai Accessibility Service hanya untuk mengetuk titik yang dipilih pengguna; pengguna mengaktifkannya sendiri.
 - **Jendela Melayang**: tombol "R" kecil di atas game. Ketuk untuk membuka panel (bentuk, warna, ukuran, ketebalan, transparansi, posisi, ON/OFF, mode seret). Bisa digeser dan dikecilkan, tanpa keluar dari game. Matikan lewat switch di Beranda.
 - **Menu Pilih Game**: daftar game terpasang (Free Fire, FF MAX, MLBB, Roblox, PUBG, COD, Minecraft, Genshin terdeteksi otomatis), tombol **Tambah Game** untuk app lain, tahan kartu untuk menghapus
 - **Profil crosshair per game**: bentuk, warna, ukuran, posisi disimpan terpisah untuk tiap game
@@ -47,3 +48,8 @@ Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori g
 ## Catatan
 - Beberapa HP (mis. Android 12+ dengan mode game tertentu) dapat menyembunyikan overlay; matikan "Game Mode" yang memblokir jendela mengambang jika terjadi.
 - Gunakan sesuai aturan fair play game. Aplikasi ini hanya overlay visual.
+
+## Panduan izin Macro
+1. Tab **Macro** > Cek Perangkat > "Buka pengaturan Aksesibilitas" > RUMPIN > aktifkan.
+2. Android 13+: jika tombol abu-abu, Info Aplikasi RUMPIN > ⋮ > "Izinkan setelan terbatas".
+3. Semua baris Cek Perangkat harus ✔, lalu nyalakan Macro dan atur titik klik.

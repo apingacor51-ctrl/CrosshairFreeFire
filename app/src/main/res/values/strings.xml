@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">RUMPIN</string>
+    <string name="macro_a11y_description">RUMPIN hanya memakai layanan ini untuk melakukan ketukan di titik layar yang Anda tentukan sendiri. Tidak membaca isi layar, kata sandi, atau data apa pun.</string>
 </resources>

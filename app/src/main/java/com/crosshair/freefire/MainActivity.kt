@@ -66,11 +66,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         SettingsStore.init(applicationContext)
         GameStore.init(applicationContext)
+        MacroStore.init(applicationContext)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT)
         )
         setContent { CrosshairTheme { AppRoot() } }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        MacroEngine.appForeground = true
+    }
+
+    override fun onStop() {
+        MacroEngine.appForeground = false
+        super.onStop()
     }
 }
 
@@ -78,7 +89,8 @@ class MainActivity : ComponentActivity() {
 fun AppRoot() {
     val ctx = LocalContext.current
     var perms by remember { mutableStateOf(readPerms(ctx)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { perms = readPerms(ctx) }
+    var tick by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { perms = readPerms(ctx); tick++ }
 
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         perms = readPerms(ctx)
@@ -144,7 +156,7 @@ fun AppRoot() {
         )
     }
 
-    val tabs = listOf("Game" to "▶", "Beranda" to "◎", "Crosshair" to "✛", "Atur" to "⚙")
+    val tabs = listOf("Game" to "▶", "Beranda" to "◎", "Crosshair" to "✛", "Atur" to "⚙", "Macro" to "⚡")
     Scaffold(
         containerColor = Bg,
         bottomBar = {
@@ -182,7 +194,8 @@ fun AppRoot() {
                     onBattery = { openBatterySettings(ctx) }
                 )
                 2 -> PickScreen()
-                else -> SettingsScreen(running, drag, onDrag)
+                3 -> SettingsScreen(running, drag, onDrag)
+                else -> MacroScreen(tick) { openOverlaySettings(ctx) }
             }
         }
     }
