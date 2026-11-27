@@ -94,7 +94,7 @@ fun DashboardScreen(
                     SectionTitle("Jendela Melayang")
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Tombol \"R\" kecil muncul di atas game. Ketuk untuk membuka panel: ganti bentuk, warna, ukuran, dan posisi tanpa keluar dari game.",
+                        "Gaming Assistant mengambang di tepi layar: ketuk atau geser untuk membuka dashboard (Crosshair, Macro, kecepatan, ukuran, posisi) tanpa keluar dari game.",
                         color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp
                     )
                 }

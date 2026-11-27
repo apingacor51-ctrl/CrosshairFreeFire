@@ -6,7 +6,11 @@ Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori g
 
 ## Fitur
 - **Macro (auto clicker satu titik)**: ON/OFF, kecepatan level 1-10 atau interval kustom (ms), durasi klik, jeda antar klik, jumlah pengulangan, titik klik bisa diseret, panel mengambang (Pause/Resume, Stop, Berhenti Darurat), cek kompatibilitas perangkat. Memakai Accessibility Service hanya untuk mengetuk titik yang dipilih pengguna; pengguna mengaktifkannya sendiri.
-- **Jendela Melayang**: tombol "R" kecil di atas game. Ketuk untuk membuka panel (bentuk, warna, ukuran, ketebalan, transparansi, posisi, ON/OFF, mode seret). Bisa digeser dan dikecilkan, tanpa keluar dari game. Matikan lewat switch di Beranda.
+- **Gaming Assistant (Jendela Melayang)**: panel gaming bergaya dashboard (tema gelap, aksen neon merah/biru/ungu, transparan + blur, sudut membulat, ikon digambar sendiri; desain original).
+  - **Ikon mini** di tepi layar menampilkan status Crosshair & Macro. Ketuk atau **geser ke dalam** untuk membuka dashboard, **geser ke luar** untuk menyembunyikan (tinggal garis tipis; ketuk/geser lagi untuk memunculkan). Bisa diseret ke mana saja dan menempel ke tepi.
+  - **Dashboard**: Crosshair ON/OFF, Macro ON/OFF (tahan untuk stop), Macro Speed, Crosshair Size, Crosshair Position (tombol arah, tahan untuk geser cepat), Lock/Unlock panel, Minimize, Close. Bagian "Lanjutan": bentuk, warna, ketebalan, transparansi, atur posisi di layar, stop crosshair.
+  - Animasi buka/tutup halus, mengikuti rotasi layar, hanya seukuran isinya (area layar lain tetap menerima sentuhan game), tidak mengambil fokus. Macro otomatis dijeda jika titik klik tertutup panel.
+  - Tombol **Close** menutup panel; munculkan lagi lewat aksi "Panel" di notifikasi atau switch di Beranda.
 - **Menu Pilih Game**: daftar game terpasang (Free Fire, FF MAX, MLBB, Roblox, PUBG, COD, Minecraft, Genshin terdeteksi otomatis), tombol **Tambah Game** untuk app lain, tahan kartu untuk menghapus
 - **Profil crosshair per game**: bentuk, warna, ukuran, posisi disimpan terpisah untuk tiap game
 - Tombol **MAIN + CROSSHAIR**: membuka game dan mengaktifkan overlay sekaligus

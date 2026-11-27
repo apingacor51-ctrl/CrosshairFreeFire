@@ -145,6 +145,8 @@ object MacroEngine {
 
     @Volatile var appForeground = false
     @Volatile var panelRectProvider: (() -> Rect?)? = null
+    /** Area jendela Gaming Assistant (panel/ikon mini) agar macro tidak mengetuk panel sendiri. */
+    @Volatile var dockRectProvider: (() -> Rect?)? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
@@ -201,6 +203,11 @@ object MacroEngine {
                 val blocked = panelRectProvider?.invoke()
                 if (blocked != null && blocked.contains(x.toInt(), y.toInt())) {
                     pauseWith("Dijeda: titik klik tertutup panel macro. Pindahkan titik atau panel.")
+                    continue
+                }
+                val dock = dockRectProvider?.invoke()
+                if (dock != null && dock.contains(x.toInt(), y.toInt())) {
+                    pauseWith("Dijeda: titik klik tertutup panel Gaming Assistant. Pindahkan panel atau titik klik.")
                     continue
                 }
                 val ok = svc.tap(x, y, s.pressMs.toLong())

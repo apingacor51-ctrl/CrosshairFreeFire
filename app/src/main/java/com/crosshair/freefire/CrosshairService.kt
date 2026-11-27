@@ -123,6 +123,7 @@ class CrosshairService : Service() {
         when (intent?.action) {
             ACTION_STOP -> { stopSelf(); return START_NOT_STICKY }
             ACTION_TOGGLE_DRAG -> OverlayState.dragMode.value = !OverlayState.dragMode.value
+            ACTION_TOGGLE_PANEL -> SettingsStore.setPanelEnabled(!SettingsStore.panelEnabled.value)
         }
         return START_NOT_STICKY
     }
@@ -162,6 +163,10 @@ class CrosshairService : Service() {
             this, 2, Intent(this, CrosshairService::class.java).setAction(ACTION_TOGGLE_DRAG),
             PendingIntent.FLAG_IMMUTABLE
         )
+        val panelToggle = PendingIntent.getService(
+            this, 3, Intent(this, CrosshairService::class.java).setAction(ACTION_TOGGLE_PANEL),
+            PendingIntent.FLAG_IMMUTABLE
+        )
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("RUMPIN aktif")
@@ -170,6 +175,7 @@ class CrosshairService : Service() {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .addAction(0, "Atur Posisi", drag)
+            .addAction(0, "Panel", panelToggle)
             .addAction(0, "Stop", stop)
             .build()
     }
@@ -184,5 +190,6 @@ class CrosshairService : Service() {
         const val NOTIF_ID = 1001
         const val ACTION_STOP = "com.crosshair.freefire.STOP"
         const val ACTION_TOGGLE_DRAG = "com.crosshair.freefire.TOGGLE_DRAG"
+        const val ACTION_TOGGLE_PANEL = "com.crosshair.freefire.TOGGLE_PANEL"
     }
 }
