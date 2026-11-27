@@ -1,0 +1,49 @@
+# RUMPIN (by ApinBackEra)
+
+Aplikasi Android native (Kotlin + Jetpack Compose) yang menampilkan crosshair tambahan sebagai overlay layar.
+Aplikasi hanya menggambar sebuah View di atas layar lewat `WindowManager` (`TYPE_APPLICATION_OVERLAY`).
+Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori game, tidak ada injeksi.
+
+## Fitur
+- **Jendela Melayang**: tombol "R" kecil di atas game. Ketuk untuk membuka panel (bentuk, warna, ukuran, ketebalan, transparansi, posisi, ON/OFF, mode seret). Bisa digeser dan dikecilkan, tanpa keluar dari game. Matikan lewat switch di Beranda.
+- **Menu Pilih Game**: daftar game terpasang (Free Fire, FF MAX, MLBB, Roblox, PUBG, COD, Minecraft, Genshin terdeteksi otomatis), tombol **Tambah Game** untuk app lain, tahan kartu untuk menghapus
+- **Profil crosshair per game**: bentuk, warna, ukuran, posisi disimpan terpisah untuk tiap game
+- Tombol **MAIN + CROSSHAIR**: membuka game dan mengaktifkan overlay sekaligus
+- 12 bentuk crosshair, 10 warna preset + hue slider
+- Ukuran, ketebalan, transparansi, outline gelap
+- Posisi: slider X/Y, tombol panah, atau **seret langsung di layar** (Mode Atur Posisi) + **cubit 2 jari** untuk ukuran
+- Preview langsung (pengaturan otomatis ter-update di overlay secara real-time)
+- START / STOP CROSSHAIR, pengaturan tersimpan otomatis
+- Foreground Service + notifikasi permanen (tombol "Atur Posisi" dan "Stop")
+
+## Izin yang dipakai (hanya yang perlu)
+| Izin | Kegunaan |
+|---|---|
+| `SYSTEM_ALERT_WINDOW` | Tampil di atas aplikasi lain (wajib) |
+| `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_SPECIAL_USE` | Layanan overlay tetap hidup saat game dibuka (Android 14+) |
+| `POST_NOTIFICATIONS` | Notifikasi layanan (Android 13+) |
+
+## Cara membuat APK
+### A. Android Studio (disarankan)
+1. Install Android Studio (Koala atau lebih baru).
+2. `File > Open` → pilih folder `CrosshairFreeFire`. Tunggu Gradle sync (butuh internet, JDK 17 bawaan Studio).
+3. `Build > Build APK(s)`. Hasil: `app/build/outputs/apk/debug/app-debug.apk`.
+
+### B. Tanpa Android Studio (GitHub Actions)
+1. Upload project ini ke repository GitHub baru.
+2. Buka tab **Actions → Build APK → Run workflow**.
+3. Setelah selesai, unduh artifact `CrosshairFreeFire-debug-apk`.
+
+## Instalasi & mengaktifkan izin
+1. Salin APK ke HP, buka, izinkan "Install dari sumber ini" jika diminta, lalu install.
+2. Buka aplikasi → di kartu **Status Izin Android**, tekan **Aktifkan** pada "Tampil di atas aplikasi lain" → nyalakan toggle untuk RUMPIN → kembali.
+3. Izinkan notifikasi (Android 13+).
+4. (Opsional, disarankan) Tekan **Buka** pada "Pengecualian hemat baterai" lalu pilih "Tanpa batasan".
+   Di Xiaomi/Oppo/Vivo/Realme: aktifkan juga **Autostart / Jalankan di latar belakang** dan kunci aplikasi di Recent Apps.
+5. Atur bentuk & warna, tekan **START CROSSHAIR**, lalu buka Free Fire.
+6. Atur posisi: tekan **Atur Posisi** (di app atau di notifikasi), seret crosshair ke tempat yang diinginkan, cubit untuk ukuran, lalu tekan lagi untuk mengunci.
+7. Berhenti: tombol **STOP CROSSHAIR** atau **Stop** di notifikasi.
+
+## Catatan
+- Beberapa HP (mis. Android 12+ dengan mode game tertentu) dapat menyembunyikan overlay; matikan "Game Mode" yang memblokir jendela mengambang jika terjadi.
+- Gunakan sesuai aturan fair play game. Aplikasi ini hanya overlay visual.
