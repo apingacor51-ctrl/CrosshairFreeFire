@@ -432,12 +432,12 @@ object GfxStore {
         prefs?.edit()?.putString("stage", s.name)?.putString("stage_preset", p?.id)?.apply()
     }
 
-     fun updateLightUi(v: Boolean) {
-        lightUi = v; setLightUfuni = true
+    fun setLightUi(v: Boolean) {
+        lightUi = v; lightUiChosen = true
         prefs?.edit()?.putBoolean("light_ui", v)?.apply()
     }
 
-    fun updatePack(p: PackInfo?) {
+    fun setPack(p: PackInfo?) {
         pack = p
         prefs?.edit()?.putString("pack", p?.toJson())?.apply()
     }
