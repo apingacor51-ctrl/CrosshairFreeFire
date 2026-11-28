@@ -17,6 +17,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -67,6 +69,7 @@ class MainActivity : ComponentActivity() {
         SettingsStore.init(applicationContext)
         GameStore.init(applicationContext)
         MacroStore.init(applicationContext)
+        GfxStore.init(applicationContext)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT)
@@ -156,7 +159,7 @@ fun AppRoot() {
         )
     }
 
-    val tabs = listOf("Game" to "▶", "Beranda" to "◎", "Crosshair" to "✛", "Atur" to "⚙", "Macro" to "⚡")
+    val tabs = listOf("Game" to "▶", "Beranda" to "◎", "Crosshair" to "✛", "Atur" to "⚙", "Macro" to "⚡", "Grafis" to "▣")
     Scaffold(
         containerColor = Bg,
         bottomBar = {
@@ -180,9 +183,13 @@ fun AppRoot() {
             targetState = tab,
             modifier = Modifier.padding(inner),
             transitionSpec = {
-                val dir = if (targetState > initialState) 1 else -1
-                (fadeIn(tween(250)) + slideInHorizontally(tween(250)) { dir * it / 8 }) togetherWith
-                    (fadeOut(tween(150)) + slideOutHorizontally(tween(250)) { -dir * it / 8 })
+                if (GfxStore.lightUi) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    val dir = if (targetState > initialState) 1 else -1
+                    (fadeIn(tween(250)) + slideInHorizontally(tween(250)) { dir * it / 8 }) togetherWith
+                        (fadeOut(tween(150)) + slideOutHorizontally(tween(250)) { -dir * it / 8 })
+                }
             },
             label = "tabs"
         ) { t ->
@@ -195,7 +202,8 @@ fun AppRoot() {
                 )
                 2 -> PickScreen()
                 3 -> SettingsScreen(running, drag, onDrag)
-                else -> MacroScreen(tick) { openOverlaySettings(ctx) }
+                4 -> MacroScreen(tick) { openOverlaySettings(ctx) }
+                else -> GraphicsScreen(tick)
             }
         }
     }

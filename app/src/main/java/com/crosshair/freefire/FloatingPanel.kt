@@ -403,7 +403,8 @@ class FloatingPanel(
         dashLp.x = if (right) ax + pillW - dashLp.width else ax
         dashLp.y = ay
         dashLp.flags = flags
-        if (Build.VERSION.SDK_INT >= 31) {
+        val lightUi = ctx.applicationContext.getSharedPreferences("gfx", Context.MODE_PRIVATE).getBoolean("light_ui", false)
+        if (Build.VERSION.SDK_INT >= 31 && !lightUi) {
             try {
                 if (wm.isCrossWindowBlurEnabled) {
                     dashLp.flags = dashLp.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
