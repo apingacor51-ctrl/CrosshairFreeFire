@@ -427,17 +427,17 @@ object GfxStore {
         prefs?.edit()?.putString("selected", p.id)?.apply()
     }
 
-    fun setStage(s: GfxStage, p: GfxPreset?) {
+    fun updateStage(s: GfxStage, p: GfxPreset?) {
         stage = s; stagePreset = p
         prefs?.edit()?.putString("stage", s.name)?.putString("stage_preset", p?.id)?.apply()
     }
 
-    fun setLightUi(v: Boolean) {
+    fun updateLightUi(v: Boolean) {
         lightUi = v; lightUiChosen = true
         prefs?.edit()?.putBoolean("light_ui", v)?.apply()
     }
 
-    fun setPack(p: PackInfo?) {
+    fun updatePack(p: PackInfo?) {
         pack = p
         prefs?.edit()?.putString("pack", p?.toJson())?.apply()
     }
@@ -445,6 +445,6 @@ object GfxStore {
     /** Kembali ke Default: pilihan & status direset di dalam RUMPIN saja. */
     fun resetToDefault() {
         select(GfxPreset.DEFAULT)
-        setStage(GfxStage.NONE, null)
+        updateStage(GfxStage.NONE, null)
     }
 }

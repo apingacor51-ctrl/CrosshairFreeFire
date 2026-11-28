@@ -363,7 +363,7 @@ private fun StatusCard(a: GfxActions) {
         Body(text, 0.85f)
         if (stage == GfxStage.SENT || stage == GfxStage.GUIDE) {
             GfxButton("SUDAH KUAKTIFKAN DI GAME", NeonPurple, Modifier.fillMaxWidth()) {
-                GfxStore.setStage(GfxStage.CONFIRMED, sp)
+                GfxStore.updateStage(GfxStage.CONFIRMED, sp)
             }
         }
         GfxButton("RESTORE DEFAULT", NeonRed, Modifier.fillMaxWidth()) { a.onRestore() }
@@ -404,7 +404,7 @@ private fun PackCard(a: GfxActions) {
             GfxButton(if (pack == null) "IMPOR PACK" else "GANTI PACK", NeonPurple, Modifier.weight(1f), enabled = !a.importing) { a.onImport() }
             if (pack != null) {
                 GfxButton("HAPUS", NeonRed, Modifier.weight(1f)) {
-                    PackTools.delete(ctx); GfxStore.setPack(null)
+                    PackTools.delete(ctx); GfxStore.updatePack(null)
                 }
             }
         }
@@ -417,7 +417,7 @@ private fun PackCard(a: GfxActions) {
             ) {
                 val err = PackTools.sendToMinecraft(ctx)
                 if (err != null) toast(ctx, err) else {
-                    GfxStore.setStage(GfxStage.SENT, GfxStore.selected)
+                    GfxStore.updateStage(GfxStage.SENT, GfxStore.selected)
                     toast(ctx, "Pack dikirim ke Minecraft. Ikuti dialog impor di game.")
                 }
             }
@@ -529,7 +529,7 @@ private fun LightTab(wide: Boolean, a: GfxActions) {
                 }
                 Spacer(Modifier.width(10.dp))
                 Switch(
-                    checked = GfxStore.lightUi, onCheckedChange = { GfxStore.setLightUi(it) },
+                    checked = GfxStore.lightUi, onCheckedChange = { GfxStore.updateLightUi(it) },
                     colors = SwitchDefaults.colors(checkedThumbColor = Color.Black, checkedTrackColor = NeonBlue)
                 )
             }
@@ -567,7 +567,7 @@ fun GraphicsScreen(tick: Int) {
 
     LaunchedEffect(device) {
         val d = device
-        if (d != null && !GfxStore.lightUiChosen && d.tier == Tier.LOW) GfxStore.setLightUi(true)
+        if (d != null && !GfxStore.lightUiChosen && d.tier == Tier.LOW) GfxStore.updateLightUi(true)
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -577,7 +577,7 @@ fun GraphicsScreen(tick: Int) {
                 val r = PackTools.import(ctx, uri)
                 importing = false
                 if (r.accepted && r.info != null) {
-                    GfxStore.setPack(r.info)
+                    GfxStore.updatePack(r.info)
                     toast(ctx, "Pack \"${r.info.name}\" diimpor. Ini baru tersimpan di RUMPIN, belum diterapkan ke game.")
                 } else {
                     rejected = ImportReject(r.info?.errors ?: listOfNotNull(r.error))
@@ -596,7 +596,7 @@ fun GraphicsScreen(tick: Int) {
             return
         }
         if (p.method == ApplyMethod.GUIDE) {
-            GfxStore.setStage(GfxStage.GUIDE, p)
+            GfxStore.updateStage(GfxStage.GUIDE, p)
             guide = p
             return
         }
@@ -609,7 +609,7 @@ fun GraphicsScreen(tick: Int) {
         if (!mcInstalled) { toast(ctx, "Minecraft (Bedrock) belum terpasang."); return }
         val err = PackTools.sendToMinecraft(ctx)
         if (err != null) toast(ctx, err) else {
-            GfxStore.setStage(GfxStage.SENT, p)
+            GfxStore.updateStage(GfxStage.SENT, p)
             toast(ctx, "Pack dikirim ke Minecraft. Ikuti dialog impor di game, lalu aktifkan packnya.")
         }
     }
@@ -654,7 +654,7 @@ fun GraphicsScreen(tick: Int) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { GfxStore.setStage(GfxStage.CONFIRMED, p); guide = null }) {
+                TextButton(onClick = { GfxStore.updateStage(GfxStage.CONFIRMED, p); guide = null }) {
                     Text("Sudah saya atur", color = NeonPurple)
                 }
             },
